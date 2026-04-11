@@ -14,10 +14,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render main resume content', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, resume');
+    const app = fixture.componentInstance as unknown as { fullName: string };
+    expect(compiled.querySelector('h1')?.textContent).toContain(app.fullName);
+    expect(compiled.querySelector('#contact a:last-child')?.textContent).toContain('GitHub');
   });
 });
